@@ -24,3 +24,15 @@ See ROADMAP.md for progress.
 | AI | Gemini runs in the cloud on your own API key. No NPU needed. | |
 
 Reference machine: Ryzen 5 2500U, 8 GB RAM, Vega 8 (recommended tier).
+
+### ARM (arm64)
+
+| | Minimum | Recommended |
+|---|---|---|
+| CPU | arm64 (ARMv8-A), 4 cores | big.LITTLE with Cortex-A72 cores or newer |
+| RAM | 4 GB | 8 GB |
+| Storage | 32 GB | 64 GB |
+| GPU | Any. With no mainline driver, it falls back to software rendering and a lighter effects mode. | Mainline Mesa GLES 3.x or Vulkan (e.g. Mali via Panfrost) |
+| Base | Waydroid (arm64 Android) on a mainline Linux, such as postmarketOS | |
+
+ARM test machine: Lenovo IdeaPad S330 Chromebook (MediaTek MT8173C, PowerVR GX6250, 4 GB) on postmarketOS. Its GPU's open driver is still experimental, so expect software rendering.
