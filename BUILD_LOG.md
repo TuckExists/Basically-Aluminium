@@ -1,0 +1,1 @@
+- 2026-11-27: Downloaded Bliss-v16.9.7-x86_64-OFFICIAL-gapps-20241011.iso. SHA-256 matches (17137711...e3751). Contents: kernel 16 MB, system.efs 2.34 GB, isolinux and EFI boot.
