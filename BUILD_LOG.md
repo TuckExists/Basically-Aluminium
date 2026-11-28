@@ -5,3 +5,4 @@
 - 2026-11-27: remaster v0.1 ISO (2.74 GB): shell v0.2 (with Gemini website panel) baked into system_ext/priv-app with SELinux system_file labels; farmerbb Taskbar removed; Launcher3QuickStep kept for Recents. Not boot-tested yet.
 - Setup wizard crashes at Copy apps & data (known gapps bug); remaster now adds SETUPWIZARD=0 to all entries (next build).
 - 2026-11-28: x86 Beta 1 confirmed booting on real hardware (HP AIO 24-df0xxx) by the user, after skipping the setup wizard.
+- 2026-11-28 Beta 2: shell v0.2 (HOME priority 100, Gemini panel in its own :gemini process with a renderer guard, Home handles config changes) + SETUPWIZARD=0 on all entries. Beta 1 feedback: home chooser shown; crash when the Gemini panel went fullscreen then closed; GMS heavy.
