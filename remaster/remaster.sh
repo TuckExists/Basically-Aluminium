@@ -13,6 +13,10 @@ $D -R "mkdir /system/system_ext/priv-app/BasicallyAluminiumShell"
 $D -R "write $APK /system/system_ext/priv-app/BasicallyAluminiumShell/BasicallyAluminiumShell.apk"
 $D -R "set_inode_field /system/system_ext/priv-app/BasicallyAluminiumShell mode 040755"
 $D -R "set_inode_field /system/system_ext/priv-app/BasicallyAluminiumShell/BasicallyAluminiumShell.apk mode 0100644"
+# SELinux labels: debugfs writes no xattrs, so set them as the build would.
+for f in /system/system_ext/priv-app/BasicallyAluminiumShell /system/system_ext/priv-app/BasicallyAluminiumShell/BasicallyAluminiumShell.apk; do
+  $D -R "ea_set $f security.selinux u:object_r:system_file:s0"
+done
 # 2. Remove the third-party Taskbar; our shelf replaces it. Launcher3QuickStep stays for now as the Recents provider.
 for p in com.farmerbb.taskbar com.farmerbb.taskbar.support; do
   for f in $($D -R "ls /system/system_ext/priv-app/$p" 2>/dev/null | tr -s ' ' '\n' | grep -vE '^\(|^[0-9]+$|^\.\.?$' ); do
