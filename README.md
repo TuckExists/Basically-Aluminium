@@ -1,6 +1,6 @@
 # Basically Aluminium
 
-A vibe coded attempt to remake AluminumOS for x86, but lighter. It gives Android x86_64 a desktop in the style of Googlebook OS (Aluminium OS), built on Bliss OS 16 (Android 13) and aimed at older PCs such as a Ryzen 5 2500U with 8 GB of RAM.
+A vibe coded attempt to remake AluminumOS for x86, but lighter. It gives Android x86_64 a desktop in the style of Googlebook OS (Aluminium OS), built on Bliss OS 16 (Android 13) and aimed at older PCs such as an HP All-in-One with a Ryzen 3 and 8 GB of RAM.
 
 Not affiliated with Google. No Google or Googlebook OS binaries are included in this repo.
 
@@ -16,14 +16,14 @@ See ROADMAP.md for progress.
 
 | | Minimum | Recommended |
 |---|---|---|
-| CPU | 64-bit x86 with SSE4.2 (Android x86_64 ABI) | 4 cores or more |
+| CPU | 64-bit x86 with SSE4.2 (Android x86_64 ABI) | 4 threads or more |
 | RAM | 4 GB | 8 GB |
 | Storage | 32 GB | 64 GB SSD |
 | Firmware | UEFI | UEFI |
 | GPU | Mesa GLES 3.x: Intel HD 500+, AMD GCN or newer | Vulkan-capable, for blur, animations and the Glowbar |
 | AI | Gemini runs in the cloud on your own API key. No NPU needed. | |
 
-Reference machine: Ryzen 5 2500U, 8 GB RAM, Vega 8 (recommended tier).
+Reference machine: HP All-in-One 24-df0xxx, AMD Ryzen 3 with Radeon Vega 3 (most likely a 3250U), 8 GB RAM, Realtek RTL8821CE Wi-Fi. The Bliss 16 kernel (6.1.112) ships amdgpu, rtw_8821ce and hid-multitouch drivers for it.
 
 ### ARM (arm64)
 
