@@ -8,6 +8,7 @@ import android.webkit.CookieManager;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.webkit.RenderProcessGoneDetail;
 
 /** Side panel: the Gemini website in a docked window on the right edge of the screen. */
 public class GeminiPanelActivity extends Activity {
@@ -28,12 +29,22 @@ public class GeminiPanelActivity extends Activity {
         s.setUserAgentString(s.getUserAgentString().replace("; wv", ""));
         CookieManager.getInstance().setAcceptCookie(true);
         CookieManager.getInstance().setAcceptThirdPartyCookies(web, true);
-        web.setWebViewClient(new WebViewClient());
-        if (b != null) web.restoreState(b); else web.loadUrl(URL);
+        web.setWebViewClient(new WebViewClient() {
+            // A crashed or killed web renderer must not take the panel (or anything else) down with it.
+            @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
+                if (web == v) { setContentView(new android.view.View(GeminiPanelActivity.this)); web = null; v.destroy(); }
+                recreate(); return true;
+            }
+        });
+        if (b == null || web.restoreState(b) == null) web.loadUrl(URL);
         setContentView(web);
     }
 
-    @Override protected void onSaveInstanceState(Bundle o) { super.onSaveInstanceState(o); web.saveState(o); }
+    @Override protected void onSaveInstanceState(Bundle o) { super.onSaveInstanceState(o); if (web != null) web.saveState(o); }
     @Override protected void onPause() { super.onPause(); CookieManager.getInstance().flush(); }
-    @Override public void onBackPressed() { if (web.canGoBack()) web.goBack(); else moveTaskToBack(true); }
+    @Override protected void onDestroy() {
+        if (web != null) { web.stopLoading(); ((android.view.ViewGroup) web.getParent()).removeView(web); web.destroy(); web = null; }
+        super.onDestroy();
+    }
+    @Override public void onBackPressed() { if (web != null && web.canGoBack()) web.goBack(); else moveTaskToBack(true); }
 }

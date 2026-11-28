@@ -151,4 +151,5 @@ public class HomeActivity extends Activity {
     }
 
     @Override public void onBackPressed() { launcher.setVisibility(View.GONE); }
+    @Override protected void onDestroy() { h.removeCallbacksAndMessages(null); super.onDestroy(); }
 }
