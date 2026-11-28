@@ -31,6 +31,8 @@ mkfs.erofs -zlz4hc $W/system.new.efs $W/efs_new >/dev/null
 cd $W/iso && 7z x -y $ISO >/dev/null && cp $W/system.new.efs system.efs
 sed -i 's/Bliss OS/Basically Aluminium/g' boot/grub/grub.cfg efi/boot/android.cfg isolinux/isolinux.cfg 2>/dev/null || true
 sed -i 's/BlissOS-16.9.7 2024-10-11/Basically Aluminium/; s/Run BlissOS-16.9.7/Run Basically Aluminium/; s/Install BlissOS-16.9.7/Install Basically Aluminium/' efi/boot/android.cfg isolinux/isolinux.cfg
+# Install with root: the installer copies extra boot flags from /proc/cmdline into the installed GRUB config, so root persists.
+grep -q 'Installation + Root' efi/boot/android.cfg || sed -i '/^\s*add_entry "Installation" INSTALL=1$/a \	add_entry "Installation + Root (KernelSU)" INSTALL=1 syscall_hardening=off' efi/boot/android.cfg
 # Root boot option: KernelSU is in the Bliss kernel; syscall_hardening=off makes its grants actually reach apps.
 grep -q 'Root (KernelSU)' efi/boot/android.cfg || sed -i '/add_entry "\$live PC-Mode (Default)" quiet PC_MODE=1$/a add_entry "$live PC-Mode + Root (KernelSU)" quiet PC_MODE=1 syscall_hardening=off' efi/boot/android.cfg
 xorriso -as mkisofs -o $R/out/BasicallyAluminium.iso -V BASICALLY_ALUMINIUM -J -R \
