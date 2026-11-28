@@ -1,0 +1,5 @@
+base/
+*.iso
+*.img
+*.sfs
+out/
