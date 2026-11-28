@@ -35,7 +35,9 @@ sed -i 's/BlissOS-16.9.7 2024-10-11/Basically Aluminium/; s/Run BlissOS-16.9.7/R
 grep -q 'Installation + Root' efi/boot/android.cfg || sed -i '/^\s*add_entry "Installation" INSTALL=1$/a \	add_entry "Installation + Root (KernelSU)" INSTALL=1 syscall_hardening=off' efi/boot/android.cfg
 # Root boot option: KernelSU is in the Bliss kernel; syscall_hardening=off makes its grants actually reach apps.
 grep -q 'Root (KernelSU)' efi/boot/android.cfg || sed -i '/add_entry "\$live PC-Mode (Default)" quiet PC_MODE=1$/a add_entry "$live PC-Mode + Root (KernelSU)" quiet PC_MODE=1 syscall_hardening=off' efi/boot/android.cfg
-xorriso -as mkisofs -o $R/out/BasicallyAluminium.iso -V BASICALLY_ALUMINIUM -J -R \
+# 7z extracts El Torito images as a fake [BOOT] folder; drop it. Reuse Bliss's isohybrid MBR so Rufus can DD-write it.
+rm -rf "$W/iso/[BOOT]"; head -c 432 $ISO > $W/isohdpfx.bin
+xorriso -as mkisofs -o $R/out/BasicallyAluminium.iso -V BASICALLY_ALUMINIUM -J -R -isohybrid-mbr $W/isohdpfx.bin \
   -b isolinux/isolinux.bin -c isolinux/boot.cat -no-emul-boot -boot-load-size 4 -boot-info-table \
   -eltorito-alt-boot -e boot/grub/efi.img -no-emul-boot -isohybrid-gpt-basdat . 2>&1 | tail -2
 ls -la $R/out/BasicallyAluminium.iso
