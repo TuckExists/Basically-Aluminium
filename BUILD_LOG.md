@@ -1,1 +1,2 @@
 - 2026-11-27: Downloaded Bliss-v16.9.7-x86_64-OFFICIAL-gapps-20241011.iso. SHA-256 matches (17137711...e3751). Contents: kernel 16 MB, system.efs 2.34 GB, isolinux and EFI boot.
+- 2026-11-27: Stock QEMU boot (TCG, no KVM, 2 vCPU, 4 GB, nomodeset): the kernel and initrd boot, the system is found on /dev/sr0, and Android userspace starts (Bliss banner). Stopped at the 20-minute cap before the desktop was confirmed. Next: rerun with monitor screendumps.
