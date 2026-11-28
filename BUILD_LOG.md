@@ -1,2 +1,3 @@
 - 2026-11-27: Downloaded Bliss-v16.9.7-x86_64-OFFICIAL-gapps-20241011.iso. SHA-256 matches (17137711...e3751). Contents: kernel 16 MB, system.efs 2.34 GB, isolinux and EFI boot.
 - 2026-11-27: Stock QEMU boot (TCG, no KVM, 2 vCPU, 4 GB, nomodeset): the kernel and initrd boot, the system is found on /dev/sr0, and Android userspace starts (Bliss banner). Stopped at the 20-minute cap before the desktop was confirmed. Next: rerun with monitor screendumps.
+- 2026-11-27: The build host is aarch64 Debian. The toolchain is aarch64 JDK 17, Debian aapt/zipalign/apksigner, android-33 android.jar, and r8 8.5.35 (D8). shell/ v0.1 builds a 12 KB APK: wallpaper, Glowbar accent line, bottom shelf with pins and clock, and a launcher panel with search and an app grid.
