@@ -30,6 +30,9 @@ cp $W/efs_out/system_image_info.txt $W/efs_new/
 mkfs.erofs -zlz4hc $W/system.new.efs $W/efs_new >/dev/null
 cd $W/iso && 7z x -y $ISO >/dev/null && cp $W/system.new.efs system.efs
 sed -i 's/Bliss OS/Basically Aluminium/g' boot/grub/grub.cfg efi/boot/android.cfg isolinux/isolinux.cfg 2>/dev/null || true
+sed -i 's/BlissOS-16.9.7 2024-10-11/Basically Aluminium/; s/Run BlissOS-16.9.7/Run Basically Aluminium/; s/Install BlissOS-16.9.7/Install Basically Aluminium/' efi/boot/android.cfg isolinux/isolinux.cfg
+# Root boot option: KernelSU is in the Bliss kernel; syscall_hardening=off makes its grants actually reach apps.
+grep -q 'Root (KernelSU)' efi/boot/android.cfg || sed -i '/add_entry "\$live PC-Mode (Default)" quiet PC_MODE=1$/a add_entry "$live PC-Mode + Root (KernelSU)" quiet PC_MODE=1 syscall_hardening=off' efi/boot/android.cfg
 xorriso -as mkisofs -o $R/out/BasicallyAluminium.iso -V BASICALLY_ALUMINIUM -J -R \
   -b isolinux/isolinux.bin -c isolinux/boot.cat -no-emul-boot -boot-load-size 4 -boot-info-table \
   -eltorito-alt-boot -e boot/grub/efi.img -no-emul-boot -isohybrid-gpt-basdat . 2>&1 | tail -2
