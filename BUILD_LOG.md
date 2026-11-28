@@ -3,3 +3,4 @@
 - 2026-11-27: The build host is aarch64 Debian. The toolchain is aarch64 JDK 17, Debian aapt/zipalign/apksigner, android-33 android.jar, and r8 8.5.35 (D8). shell/ v0.1 builds a 12 KB APK: wallpaper, Glowbar accent line, bottom shelf with pins and clock, and a launcher panel with search and an app grid.
 - 2026-11-27: Boot 2 with screendumps: reached the Bliss boot animation (lotus) by about 19 min, desktop not reached before the cap. Cause: the x86 guest is fully emulated on an aarch64 host with no KVM. Plan: test the shell APK on real hardware or an arm64 guest.
 - 2026-11-27: remaster v0.1 ISO (2.74 GB): shell v0.2 (with Gemini website panel) baked into system_ext/priv-app with SELinux system_file labels; farmerbb Taskbar removed; Launcher3QuickStep kept for Recents. Not boot-tested yet.
+- Setup wizard crashes at Copy apps & data (known gapps bug); remaster now adds SETUPWIZARD=0 to all entries (next build).

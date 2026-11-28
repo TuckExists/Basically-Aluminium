@@ -35,6 +35,9 @@ sed -i 's/BlissOS-16.9.7 2024-10-11/Basically Aluminium/; s/Run BlissOS-16.9.7/R
 grep -q 'Installation + Root' efi/boot/android.cfg || sed -i '/^\s*add_entry "Installation" INSTALL=1$/a \	add_entry "Installation + Root (KernelSU)" INSTALL=1 syscall_hardening=off' efi/boot/android.cfg
 # Root boot option: KernelSU is in the Bliss kernel; syscall_hardening=off makes its grants actually reach apps.
 grep -q 'Root (KernelSU)' efi/boot/android.cfg || sed -i '/add_entry "\$live PC-Mode (Default)" quiet PC_MODE=1$/a add_entry "$live PC-Mode + Root (KernelSU)" quiet PC_MODE=1 syscall_hardening=off' efi/boot/android.cfg
+# Google's setup wizard crashes at 'Copy apps & data' on this base; skip it on every entry (sign in later in Settings).
+grep -q 'SETUPWIZARD=0 #ba' efi/boot/android.cfg || { sed -i 's/^\(\s*add_entry "[^"]*"\)\(.*\)$/\1\2 SETUPWIZARD=0/' efi/boot/android.cfg; echo '# SETUPWIZARD=0 #ba' >> efi/boot/android.cfg; }
+sed -i '/^\s*append /{/SETUPWIZARD/!s/$/ SETUPWIZARD=0/}' isolinux/isolinux.cfg
 # 7z extracts El Torito images as a fake [BOOT] folder; drop it. Reuse Bliss's isohybrid MBR so Rufus can DD-write it.
 rm -rf "$W/iso/[BOOT]"; head -c 432 $ISO > $W/isohdpfx.bin
 xorriso -as mkisofs -o $R/out/BasicallyAluminium.iso -V BASICALLY_ALUMINIUM -J -R -isohybrid-mbr $W/isohdpfx.bin \
