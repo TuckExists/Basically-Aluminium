@@ -1,6 +1,8 @@
 package dev.basically.aluminium.shell;
 
 import android.app.Activity;
+import android.app.ActivityOptions;
+import android.graphics.Rect;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
@@ -71,6 +73,10 @@ public class HomeActivity extends Activity {
         }
         bar.addView(pins, new LinearLayout.LayoutParams(0, -1, 1));
 
+        TextView gem = pill("✦", 0xFFB06BFF);
+        gem.setOnClickListener(v -> openGemini());
+        bar.addView(gem);
+
         clock = new TextView(this);
         clock.setTextColor(Color.WHITE);
         clock.setTextSize(14);
@@ -122,6 +128,14 @@ public class HomeActivity extends Activity {
         sv.addView(grid);
         panel.addView(sv, new LinearLayout.LayoutParams(-1, 0, 1));
         return panel;
+    }
+
+    /** Opens the Gemini side panel docked to the right third of the screen (freeform window when available). */
+    void openGemini() {
+        int w = getResources().getDisplayMetrics().widthPixels, hgt = getResources().getDisplayMetrics().heightPixels;
+        ActivityOptions o = ActivityOptions.makeBasic();
+        o.setLaunchBounds(new Rect(w - Math.max(dp(420), w / 3), 0, w, hgt - dp(SHELF_H)));
+        startActivity(new Intent(this, GeminiPanelActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), o.toBundle());
     }
 
     TextView pill(String t, int color) {
